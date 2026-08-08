@@ -1,0 +1,793 @@
+index .html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#13795b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>EcoSort Nexus 2.0</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #102a43;
+      background: #f5faf7;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: #092f28;
+      color: white;
+      padding: 25px;
+    }
+
+    .brand {
+      color: #9af0ae;
+      font-size: 21px;
+      font-weight: bold;
+      margin-bottom: 32px;
+    }
+
+    .nav button {
+      width: 100%;
+      display: block;
+      text-align: left;
+      border: 0;
+      border-radius: 9px;
+      padding: 13px;
+      margin: 5px 0;
+      color: #c8e6d6;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .nav button:hover,
+    .nav button.active {
+      color: white;
+      background: #165646;
+    }
+
+    .main {
+      width: 100%;
+      max-width: 1450px;
+      margin: auto;
+      padding: 30px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .hero {
+      padding: 35px;
+      border-radius: 22px;
+      margin-bottom: 22px;
+      background: linear-gradient(135deg, #dff8e8, #ffffff);
+    }
+
+    .hero h1 {
+      max-width: 800px;
+      font-size: clamp(34px, 5vw, 62px);
+      margin: 15px 0;
+    }
+
+    .hero p {
+      max-width: 800px;
+      color: #637985;
+      line-height: 1.7;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .four {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .two {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e0eee6;
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 7px 22px rgba(16, 42, 67, 0.07);
+    }
+
+    .card h2,
+    .card h3 {
+      margin-top: 0;
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 30px;
+      margin: 10px 0;
+    }
+
+    .muted {
+      color: #6c7f8a;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 20px;
+      color: #13795b;
+      background: #e4f7ec;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .warning {
+      color: #936700;
+      background: #fff3d2;
+    }
+
+    .danger {
+      color: #ad3531;
+      background: #ffe3e1;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 12px 16px;
+      color: white;
+      background: #13795b;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 4px;
+    }
+
+    .btn:hover {
+      background: #0c6148;
+    }
+
+    .btn.secondary {
+      color: #13795b;
+      background: #e1f5e9;
+    }
+
+    .map {
+      height: 250px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #cdeede, #b9dff0);
+    }
+
+    .pin {
+      width: 20px;
+      height: 20px;
+      position: absolute;
+      border: 4px solid white;
+      border-radius: 50%;
+      background: #20b486;
+      box-shadow: 0 2px 7px #345;
+    }
+
+    .pin:nth-child(1) {
+      left: 20%;
+      top: 30%;
+    }
+
+    .pin:nth-child(2) {
+      left: 55%;
+      top: 60%;
+      background: #f4b942;
+    }
+
+    .pin:nth-child(3) {
+      left: 78%;
+      top: 20%;
+      background: #d9534f;
+    }
+
+    .workflow {
+      display: flex;
+      justify-content: space-between;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .workflow div {
+      flex: 1;
+    }
+
+    .workflow i {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      margin: auto;
+      border-radius: 50%;
+      color: white;
+      background: #13795b;
+      font-style: normal;
+      font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 13px 8px;
+      text-align: left;
+      border-bottom: 1px solid #edf2ef;
+      font-size: 13px;
+    }
+
+    .form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .form label {
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .form input,
+    .form select,
+    .form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #d5e7dd;
+      border-radius: 8px;
+    }
+
+    .form textarea {
+      min-height: 100px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .four,
+      .three,
+      .two {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .main {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .four,
+      .three,
+      .two,
+      .form {
+        grid-template-columns: 1fr;
+      }
+
+      .full {
+        grid-column: auto;
+      }
+
+      .topbar {
+        display: block;
+      }
+
+      .workflow {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">♻ EcoSort Nexus</div>
+
+      <div class="nav">
+        <button class="active" onclick="showPage('overview', this)">Overview</button>
+        <button onclick="showPage('devices', this)">Devices & Robots</button>
+        <button onclick="showPage('waste', this)">Waste Intelligence</button>
+        <button onclick="showPage('hospital', this)">HospitalSafe</button>
+        <button onclick="showPage('water', this)">AquaGuard</button>
+        <button onclick="showPage('incidents', this)">Incidents</button>
+      </div>
+
+      <p class="muted" style="color:#a9cbbc;margin-top:30px;">
+        Web • Mobile • IoT • Robotics
+      </p>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2 id="pageTitle">Operations Overview</h2>
+          <p class="muted" id="pageSubtitle">
+            Global environmental safety control center
+          </p>
+        </div>
+
+        <button class="btn" onclick="syncDevices()">
+          Sync All Devices
+        </button>
+      </div>
+
+      <section id="content"></section>
+    </main>
+  </div>
+
+  <script>
+    const content = document.getElementById("content");
+    const pageTitle = document.getElementById("pageTitle");
+    const pageSubtitle = document.getElementById("pageSubtitle");
+
+    function kpi(title, value, status, type = "") {
+      return `
+        <div class="card kpi">
+          <span class="muted">${title}</span>
+          <strong>${value}</strong>
+          <span class="badge ${type}">${status}</span>
+        </div>
+      `;
+    }
+
+    function showPage(page, button) {
+      document.querySelectorAll(".nav button").forEach(btn => {
+        btn.classList.remove("active");
+      });
+
+      if (button) {
+        button.classList.add("active");
+      }
+
+      const pages = {
+        overview: [
+          "Operations Overview",
+          "Global environmental safety control center"
+        ],
+        devices: [
+          "Connected Devices",
+          "Scanners, cameras, sensors, controllers and robots"
+        ],
+        waste: [
+          "Waste Intelligence",
+          "Classify, route and audit waste streams"
+        ],
+        hospital: [
+          "HospitalSafe",
+          "Biomedical-waste operational tracking"
+        ],
+        water: [
+          "AquaGuard",
+          "Water screening and pollution response"
+        ],
+        incidents: [
+          "Incident Management",
+          "Track issues from report to resolution"
+        ]
+      };
+
+      pageTitle.textContent = pages[page][0];
+      pageSubtitle.textContent = pages[page][1];
+
+      if (page === "overview") showOverview();
+      if (page === "devices") showDevices();
+      if (page === "waste") showWaste();
+      if (page === "hospital") showHospital();
+      if (page === "water") showWater();
+      if (page === "incidents") showIncidents();
+    }
+
+    function showOverview() {
+      content.innerHTML = `
+        <div class="hero">
+          <span class="badge">SYSTEM OPERATIONAL</span>
+          <h1>
+            One control center for cleaner communities and safer healthcare.
+          </h1>
+          <p>
+            Connect waste systems, hospitals, water sensors, cameras,
+            scanners and multi-purpose robots through one environmental
+            operations platform.
+          </p>
+
+          <button class="btn" onclick="showPage('devices')">
+            Manage Devices
+          </button>
+
+          <button class="btn secondary" onclick="showPage('incidents')">
+            Report an Issue
+          </button>
+        </div>
+
+        <div class="grid four">
+          ${kpi("Active Devices", "42", "Online")}
+          ${kpi("Open Incidents", "17", "5 overdue", "warning")}
+          ${kpi("Water Alerts", "04", "Review needed", "warning")}
+          ${kpi("Resolution Rate", "86%", "Improving")}
+        </div>
+
+        <div class="grid two">
+          <div class="card">
+            <h2>Connected Workflow</h2>
+            <p class="muted">
+              Data flows from detection to classification, action,
+              verification and impact measurement.
+            </p>
+
+            <div class="workflow">
+              <div><i>1</i><p>Detect</p></div>
+              <div><i>2</i><p>Classify</p></div>
+              <div><i>3</i><p>Act</p></div>
+              <div><i>4</i><p>Verify</p></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Priority Locations</h2>
+            <div class="map">
+              <i class="pin"></i>
+              <i class="pin"></i>
+              <i class="pin"></i>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function showDevices() {
+      content.innerHTML = `
+        <div class="grid four">
+          ${kpi("Online", "39", "92.8% healthy")}
+          ${kpi("Standby", "03", "Robots ready")}
+          ${kpi("Offline", "00", "No outage")}
+          ${kpi("Commands Today", "128", "All logged")}
+        </div>
+
+        <div class="card">
+          <h2>Device Registry</h2>
+          <p class="muted">
+            Connect scanners, cameras, sensors, controllers, gateways
+            and multi-purpose robots.
+          </p>
+
+          <table>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+
+            <tr>
+              <td>SEN-001</td>
+              <td>Pond Sensor A</td>
+              <td>Water Sensor</td>
+              <td><span class="badge">Online</span></td>
+              <td>
+                <button class="btn secondary"
+                  onclick="alert('Telemetry synchronized')">
+                  Sync
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>CAM-014</td>
+              <td>Canteen Camera</td>
+              <td>AI Camera</td>
+              <td><span class="badge">Online</span></td>
+              <td>
+                <button class="btn secondary"
+                  onclick="alert('Camera view requested')">
+                  View
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>BOT-003</td>
+              <td>CleanBot Alpha</td>
+              <td>Service Robot</td>
+              <td><span class="badge warning">Standby</span></td>
+              <td>
+                <button class="btn secondary"
+                  onclick="alert('Human approval required')">
+                  Control
+                </button>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+    }
+
+    function showWaste() {
+      content.innerHTML = `
+        <div class="grid four">
+          ${kpi("Items Classified", "1,248", "AI + Manual")}
+          ${kpi("Segregation Rate", "64%", "↑ 18 points")}
+          ${kpi("Recyclables", "486 kg", "Tracked")}
+          ${kpi("EcoPoints", "3,760", "Earned")}
+        </div>
+
+        <div class="card">
+          <h2>Waste Scanner</h2>
+          <p class="muted">
+            Choose an item to receive a disposal recommendation.
+          </p>
+
+          <button class="btn" onclick="scanWaste('Plastic bottle')">
+            Plastic Bottle
+          </button>
+
+          <button class="btn" onclick="scanWaste('Banana peel')">
+            Banana Peel
+          </button>
+
+          <button class="btn" onclick="scanWaste('Used battery')">
+            Used Battery
+          </button>
+
+          <button class="btn" onclick="scanWaste('Newspaper')">
+            Newspaper
+          </button>
+
+          <div id="scanResult" class="card" style="margin-top:20px;">
+            Select an item to begin.
+          </div>
+        </div>
+      `;
+    }
+
+    function scanWaste(item) {
+      const result = document.getElementById("scanResult");
+
+      const data = {
+        "Plastic bottle": "Dry recyclable waste → Blue bin",
+        "Banana peel": "Wet biodegradable waste → Green bin",
+        "Used battery": "Hazardous e-waste → Authorized collection point",
+        "Newspaper": "Dry recyclable waste → Blue bin"
+      };
+
+      result.innerHTML = `
+        <span class="badge">Scan Complete</span>
+        <h3>${item}</h3>
+        <p>${data[item]}</p>
+        <p class="muted">
+          This is prototype guidance. Hazardous items must be handled
+          through authorized collection partners.
+        </p>
+      `;
+    }
+
+    function showHospital() {
+      content.innerHTML = `
+        <div class="grid four">
+          ${kpi("Compliance", "94%", "+6%")}
+          ${kpi("Consignments", "128", "Tracked")}
+          ${kpi("Open Incidents", "03", "Review", "warning")}
+          ${kpi("Training", "87%", "Complete")}
+        </div>
+
+        <div class="card">
+          <h2>Biomedical-Waste Chain of Custody</h2>
+
+          <p class="muted">
+            Generated → Segregated → Collected → Handed Over → Treated
+          </p>
+
+          <table>
+            <tr>
+              <th>Container</th>
+              <th>Department</th>
+              <th>Category</th>
+              <th>Status</th>
+            </tr>
+
+            <tr>
+              <td>HS-1048</td>
+              <td>Emergency</td>
+              <td>Sharps</td>
+              <td><span class="badge">Handed Over</span></td>
+            </tr>
+
+            <tr>
+              <td>HS-1049</td>
+              <td>Laboratory</td>
+              <td>Contaminated Waste</td>
+              <td><span class="badge warning">Pending Pickup</span></td>
+            </tr>
+          </table>
+
+          <p class="muted">
+            Biomedical waste must be handled only by trained staff and
+            authorized agencies. This system does not store patient data.
+          </p>
+        </div>
+      `;
+    }
+
+    function showWater() {
+      content.innerHTML = `
+        <div class="grid four">
+          ${kpi("Monitoring Sites", "42", "Registered")}
+          ${kpi("Caution Alerts", "04", "Review", "warning")}
+          ${kpi("Lab Confirmations", "18", "This quarter")}
+          ${kpi("Critical Sites", "01", "Action required", "danger")}
+        </div>
+
+        <div class="grid two">
+          <div class="card">
+            <h2>Water Monitoring Map</h2>
+            <div class="map">
+              <i class="pin"></i>
+              <i class="pin"></i>
+              <i class="pin"></i>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Latest Readings</h2>
+
+            <table>
+              <tr>
+                <th>Site</th>
+                <th>Parameter</th>
+                <th>Value</th>
+              </tr>
+
+              <tr>
+                <td>Lake Road</td>
+                <td>pH</td>
+                <td>6.8 Normal</td>
+              </tr>
+
+              <tr>
+                <td>College Drain</td>
+                <td>Turbidity</td>
+                <td>18 NTU Caution</td>
+              </tr>
+
+              <tr>
+                <td>Hospital Outflow</td>
+                <td>TDS</td>
+                <td>640 ppm Critical</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="muted">
+            AquaGuard readings are preliminary screening data. They do not
+            certify water as safe for drinking, bathing, irrigation or
+            medical use. Confirmatory testing must be performed by an
+            approved laboratory.
+          </p>
+        </div>
+      `;
+    }
+
+    function showIncidents() {
+      content.innerHTML = `
+        <div class="card">
+          <h2>Report a Sanitation or Device Issue</h2>
+
+          <form class="form"
+            onsubmit="submitIncident(event)">
+
+            <label>
+              Issue Type
+              <select required>
+                <option>Overflowing Bin</option>
+                <option>Open Dumping</option>
+                <option>Polluted Water</option>
+                <option>Biomedical-Waste Incident</option>
+                <option>Device or Robot Fault</option>
+              </select>
+            </label>
+
+            <label>
+              Location
+              <input required placeholder="Enter location">
+            </label>
+
+            <label>
+              Priority
+              <select>
+                <option>Medium</option>
+                <option>High</option>
+                <option>Critical</option>
+              </select>
+            </label>
+
+            <label>
+              Evidence
+              <input type="file" accept="image/*">
+            </label>
+
+            <label class="full">
+              Description
+              <textarea required
+                placeholder="Describe the issue..."></textarea>
+            </label>
+
+            <button class="btn full">
+              Submit Incident
+            </button>
+          </form>
+        </div>
+      `;
+    }
+
+    function submitIncident(event) {
+      event.preventDefault();
+
+      const id = "ESN-" + Math.floor(10000 + Math.random() * 89999);
+
+      alert("Incident created successfully. Report ID: " + id);
+
+      event.target.reset();
+    }
+
+    function syncDevices() {
+      alert("Device synchronization requested successfully.");
+    }
+
+    showPage("overview");
+  </script>
+</body>
+</html>

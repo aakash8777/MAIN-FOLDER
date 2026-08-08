@@ -1,0 +1,9 @@
+{
+  "name": "EcoSort Nexus 2.0",
+  "short_name": "EcoSort",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#13795b",
+  "background_color": "#f5faf7",
+  "description": "Global waste, hospital and water-safety platform"
+}
